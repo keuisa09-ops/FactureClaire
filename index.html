@@ -44,9 +44,9 @@
     const REFERRAL_BONUS_CREDITS = 15;
 
     const STRIPE_LINKS = {
-      ponctuel: 'https://buy.stripe.com/remplacer_pack_ponctuel_12cad',
-      pro: 'https://buy.stripe.com/remplacer_forfait_pro_19cad',
-      annuel: 'https://buy.stripe.com/remplacer_forfait_annuel_149cad',
+      ponctuel: "https://buy.stripe.com/test_00wcMZ06Eeh601McU11oI00",
+      pro: "https://buy.stripe.com/test_00w00d06E2yo3dY5rz1oI01",
+      annuel: "https://buy.stripe.com/test_5kQ7sFbPmc8Y6qadY51oI02",
     };
 
     const STORAGE_KEYS = {
@@ -125,14 +125,29 @@ localStorage.getItem(STORAGE_KEYS.remainingCredits);
           setStatusMessage(
             `Invitation de collègue appliquée : +${REFERRAL_BONUS_CREDITS} documents offerts.`
           );
+          }, [referralCode]);
+
+      useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const plan = params.get('plan');
+        if (plan === 'ponctuel') {
+          setRemainingCredits((prev) => prev + 50);
+          setStatusMessage('Paiement confirmé : +50 documents ajoutés à votre compte.');
+          window.history.replaceState({}, '', window.location.pathname);
+        } else if (plan === 'pro' || plan === 'annuel') {
+          setRemainingCredits(9999);
+          setStatusMessage('Abonnement actif : accès illimité débloqué.');
+          window.history.replaceState({}, '', window.location.pathname);
         }
-      }, [referralCode]);
+      }, []);
 
       const referralUrl = `${window.location.origin}${window.location.pathname}?ref=${referralCode}`;
 
       const handleCopyReferral = async () => {
         try {
           await navigator.clipboard.writeText(referralUrl);
+                
+
           setCopiedLink(true);
           setTimeout(() => setCopiedLink(false), 2500);
         } catch {
