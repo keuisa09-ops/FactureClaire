@@ -123,9 +123,10 @@ localStorage.getItem(STORAGE_KEYS.remainingCredits);
           localStorage.setItem(STORAGE_KEYS.referralBonusClaimed, 'true');
           setRemainingCredits((prev) => prev + REFERRAL_BONUS_CREDITS);
           setStatusMessage(
-            `Invitation de collègue appliquée : +${REFERRAL_BONUS_CREDITS} documents offerts.`
+                      `Invitation de collègue appliquée : +${REFERRAL_BONUS_CREDITS} documents offerts.`
           );
-          }, [referralCode]);
+        }
+      }, [referralCode]);
 
       useEffect(() => {
         const params = new URLSearchParams(window.location.search);
